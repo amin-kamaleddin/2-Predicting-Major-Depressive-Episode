@@ -2,5 +2,5 @@
 venv/
 .venv/
 
-# Data folder
-data/
+# Raw data folder
+data/raw/

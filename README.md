@@ -148,9 +148,7 @@ This CSV is used later when we build and evaluate final predictive models.
 
 ---
 
-## 5. Repository Structure
-
-A possible layout (simplified):
+## 5. Repository Structure:
 
 ```text
 project-root/

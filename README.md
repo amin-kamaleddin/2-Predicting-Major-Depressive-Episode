@@ -252,7 +252,7 @@ The versions in requirements.txt are pinned and should not be altered unless dis
 
 Execute the data cleaning notebook before running any other notebook:
 
-notebooks/01_data_cleaning.ipynb
+notebooks/data_cleaning.ipynb
 
 
 This notebook:

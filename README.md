@@ -248,7 +248,7 @@ pip install -r requirements.txt
 
 The versions in requirements.txt are pinned and should not be altered unless discussed with the team.
 
-4. Run the Data Cleaning Notebook (Do This First)
+## 4. Run the Data Cleaning Notebook (Do This First)
 
 Execute the data cleaning notebook before running any other notebook:
 
@@ -272,7 +272,7 @@ data/cleaned/NSDUH_2023_clean.pkl
 🔑 This pickle file is the single source of truth
 All feature selection and modeling notebooks depend on it.
 
-5. Important Rules About the Cleaning Notebook
+## 5. Important Rules About the Cleaning Notebook
 
 Do not modify the data cleaning notebook without notifying the team.
 
@@ -292,7 +292,7 @@ Do not silently change the cleaning logic
 
 This ensures results remain consistent and defensible.
 
-6. Running Feature Selection & Modeling Notebooks
+## 6. Running Feature Selection & Modeling Notebooks
 
 All downstream notebooks follow the same high-level pattern:
 
@@ -325,7 +325,7 @@ Feature engineering (if applicable)
 
 ⚠️ Feature selection and model fitting must never see the test set.
 
-7. Feature Selection Notebooks
+## 7. Feature Selection Notebooks
 
 The following notebooks perform data-driven feature selection:
 
@@ -352,14 +352,10 @@ These CSVs are later combined into the feature agreement table.
 This is a research codebase, not production software.
 
 Please follow these conventions:
-
-✅ Break notebooks into small, logical cells
-
-✅ Avoid large monolithic code blocks
-
-✅ Add brief comments explaining intent
-
-✅ Prefer clarity over cleverness
+- Break notebooks into small, logical cells
+- Avoid large monolithic code blocks
+- Add brief comments explaining intent
+- Prefer clarity over cleverness
 
 This makes:
 
@@ -369,23 +365,17 @@ GitHub diffs readable
 
 Debugging less error-prone
 
-9. Reproducibility Checklist
+## 9. Reproducibility Checklist
 
 Before committing or sharing results, verify:
-
 -Raw data downloaded from the official NSDUH source
-
 -requirements.txt installed exactly
-
 -Cleaning notebook executed successfully
-
 -Same random seed (random_state=42) used
-
 -Test data never used during feature selection
-
 -Results generated from the current pickle file
 
-10. Final Notes
+## 10. Final Notes
 
 This project is designed for:
 

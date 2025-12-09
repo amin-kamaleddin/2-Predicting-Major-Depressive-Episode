@@ -180,3 +180,220 @@ project-root/
 │
 ├─ requirements.txt
 └─ README.md
+
+```
+## Instructions & Reproducibility Guide
+
+This repository is organized as a **research-oriented data science project**, with a strong emphasis on **reproducibility, transparency, and auditability**.  
+Please follow the steps below **in order**.
+
+---
+
+## 1. Obtain the NSDUH Dataset
+
+This project uses the **2023 National Survey on Drug Use and Health (NSDUH)** public-use data.
+
+### Official Source
+You must download the data directly from the official SAMHSA site:
+
+👉 https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health
+
+Use the **public-use data file** (tab-delimited format).
+
+> **Note:**  
+> NSDUH data cannot be redistributed. The raw dataset is **not** included in this repository.
+
+---
+
+## 2. Place the Raw Dataset in the Correct Folder
+
+After downloading the NSDUH file, place it here:
+```text
+data/raw/
+└── NSDUH_2023_Tab.txt
+```
+
+> ⚠️ Do not rename the file unless you also update the corresponding path in the data cleaning notebook.
+
+---
+
+## 3. Set Up the Python Environment (Required)
+
+To ensure identical results across machines, **all users must install the exact dependencies listed in `requirements.txt`**.
+
+### Recommended Steps
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv venv
+
+```
+Activate it:
+
+Windows (PowerShell)
+
+venv\Scripts\activate
+
+
+macOS / Linux
+
+source venv/bin/activate
+
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+
+The versions in requirements.txt are pinned and should not be altered unless discussed with the team.
+
+4. Run the Data Cleaning Notebook (Do This First)
+
+Execute the data cleaning notebook before running any other notebook:
+
+notebooks/01_data_cleaning.ipynb
+
+
+This notebook:
+
+Cleans and filters the raw NSDUH data
+
+Handles missing-value codes
+
+Drops identifiers and design variables
+
+Produces a single cleaned dataset
+
+Output (Critical Dependency)
+data/cleaned/NSDUH_2023_clean.pkl
+
+
+🔑 This pickle file is the single source of truth
+All feature selection and modeling notebooks depend on it.
+
+5. Important Rules About the Cleaning Notebook
+
+Do not modify the data cleaning notebook without notifying the team.
+
+Any change to the cleaning logic requires:
+
+Regenerating the pickle file
+
+Re-running all feature selection notebooks
+
+Rebuilding the agreement table
+
+If you suspect an issue:
+
+Raise it with the team first
+
+Do not silently change the cleaning logic
+
+This ensures results remain consistent and defensible.
+
+6. Running Feature Selection & Modeling Notebooks
+
+All downstream notebooks follow the same high-level pattern:
+
+Load the cleaned pickle
+
+df = pd.read_pickle("../data/cleaned/NSDUH_2023_clean.pkl")
+
+
+Immediately split into train/test
+
+Use the same random seed used across the project
+
+Stratify on the target variable
+
+train_test_split(
+    X, y,
+    test_size=0.2,
+    stratify=y,
+    random_state=42
+)
+
+
+Apply preprocessing only after the split
+
+Imputation
+
+Scaling / standardization
+
+Feature engineering (if applicable)
+
+⚠️ Feature selection and model fitting must never see the test set.
+
+7. Feature Selection Notebooks
+
+The following notebooks perform data-driven feature selection:
+
+LASSO (AUC & Recall)
+
+Elastic Net (AUC & Recall)
+
+RFE (AUC & Recall)
+
+RFECV (AUC & Recall)
+
+Each notebook:
+
+Loads the same cleaned pickle
+
+Uses the same train/test split
+
+Exports ranked feature lists as CSVs into results/
+
+These CSVs are later combined into the feature agreement table.
+
+8. Coding Style (For Collaborators)
+
+This is a research codebase, not production software.
+
+Please follow these conventions:
+
+✅ Break notebooks into small, logical cells
+
+✅ Avoid large monolithic code blocks
+
+✅ Add brief comments explaining intent
+
+✅ Prefer clarity over cleverness
+
+This makes:
+
+Peer review easier
+
+GitHub diffs readable
+
+Debugging less error-prone
+
+9. Reproducibility Checklist
+
+Before committing or sharing results, verify:
+
+-Raw data downloaded from the official NSDUH source
+
+-requirements.txt installed exactly
+
+-Cleaning notebook executed successfully
+
+-Same random seed (random_state=42) used
+
+-Test data never used during feature selection
+
+-Results generated from the current pickle file
+
+10. Final Notes
+
+This project is designed for:
+
+Reproducible research
+
+Clinical auditability
+
+Methodological transparency
+
+If something is unclear, inconsistent, or breaks reproducibility, raise it early — it is much easier to correct now than during review.
+

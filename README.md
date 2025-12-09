@@ -58,6 +58,7 @@ The project is structured into three main phases:
   - Sampling design variables (e.g., `VESTR_C`, `VEREP`)
   - File metadata (e.g., `FILEDATE`, `YEAR`, `QUARTER`)
   - Variables with >99% missingness
+  - Variables used to impute/recode the target to prevent target leakage (About 50 relevant variables were removed)
 - Keep survey weight **ANALWT2_C** in the cleaned dataset for later phases.
 - Save a single cleaned dataset as:  
   `../data/cleaned/NSDUH_2023_clean.pkl`

@@ -58,6 +58,7 @@ The project is structured into three main phases:
   - Sampling design variables (e.g., `VESTR_C`, `VEREP`)
   - File metadata (e.g., `FILEDATE`, `YEAR`, `QUARTER`)
   - Variables with >99% missingness
+  - Variables used to impute/recode the target to prevent target leakage (About 50 relevant variables were removed)
 - Keep survey weight **ANALWT2_C** in the cleaned dataset for later phases.
 - Save a single cleaned dataset as:  
   `../data/cleaned/NSDUH_2023_clean.pkl`
@@ -147,9 +148,7 @@ This CSV is used later when we build and evaluate final predictive models.
 
 ---
 
-## 5. Repository Structure
-
-A possible layout (simplified):
+## 5. Repository Structure:
 
 ```text
 project-root/
@@ -181,3 +180,169 @@ project-root/
 │
 ├─ requirements.txt
 └─ README.md
+
+```
+## Instructions & Reproducibility Guide
+
+This repository is organized as a **research-oriented data science project**, with a strong emphasis on **reproducibility, transparency, and auditability**.  
+Please follow the steps below **in order**.
+
+---
+
+## 1. Obtain the NSDUH Dataset
+
+This project uses the **2023 National Survey on Drug Use and Health (NSDUH)** public-use data.
+
+### Official Source
+You must download the data directly from the official SAMHSA site:
+
+👉 https://www.samhsa.gov/data/data-we-collect/nsduh-national-survey-drug-use-and-health
+
+Use the **public-use data file** (tab-delimited format).
+
+> **Note:**  
+> NSDUH data cannot be redistributed. The raw dataset is **not** included in this repository.
+
+---
+
+## 2. Place the Raw Dataset in the Correct Folder
+
+After downloading the NSDUH file, place it here:
+```text
+data/raw/
+└── NSDUH_2023_Tab.txt
+```
+
+> ⚠️ Do not rename the file unless you also update the corresponding path in the data cleaning notebook.
+
+---
+
+## 3. Set Up the Python Environment (Required)
+
+To ensure identical results across machines, **all users must install the exact dependencies listed in `requirements.txt`**.
+
+### Recommended Steps
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv venv
+
+```
+Activate it:
+
+Windows (PowerShell)
+
+venv\Scripts\activate
+
+
+macOS / Linux
+
+source venv/bin/activate
+
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+
+The versions in requirements.txt are pinned and should not be altered unless discussed with the team.
+
+## 4. Run the Data Cleaning Notebook (Do This First)
+
+Execute the data cleaning notebook before running any other notebook:
+
+notebooks/data_cleaning.ipynb
+
+
+This notebook:
+
+Cleans and filters the raw NSDUH data
+
+Handles missing-value codes
+
+Drops identifiers and design variables
+
+Produces a single cleaned dataset
+
+Output (Critical Dependency)
+data/cleaned/NSDUH_2023_clean.pkl
+
+
+🔑 This pickle file is the single source of truth
+All feature selection and modeling notebooks depend on it.
+
+## 5. Important Rules About the Cleaning Notebook
+
+Do not modify the data cleaning notebook without notifying the team.
+
+Any change to the cleaning logic requires:
+
+Regenerating the pickle file
+
+Re-running all feature selection notebooks
+
+Rebuilding the agreement table
+
+If you suspect an issue:
+
+Raise it with the team first
+
+Do not silently change the cleaning logic
+
+This ensures results remain consistent and defensible.
+
+## 6. Running Feature Selection & Modeling Notebooks
+
+All downstream notebooks follow the same high-level pattern:
+
+Load the cleaned pickle
+
+df = pd.read_pickle("../data/cleaned/NSDUH_2023_clean.pkl")
+
+
+Immediately split into train/test
+
+Use the same random seed used across the project
+
+Stratify on the target variable
+
+train_test_split(
+    X, y,
+    test_size=0.2,
+    stratify=y,
+    random_state=42
+)
+
+
+Apply preprocessing only after the split
+
+Imputation
+
+Scaling / standardization
+
+Feature engineering (if applicable)
+
+⚠️ Feature selection and model fitting must never see the test set.
+
+## 7. Feature Selection Notebooks
+
+The following notebooks perform data-driven feature selection:
+
+LASSO (AUC & Recall)
+
+Elastic Net (AUC & Recall)
+
+RFE (AUC & Recall)
+
+RFECV (AUC & Recall)
+
+Each notebook:
+
+Loads the same cleaned pickle
+
+Uses the same train/test split
+
+Exports ranked feature lists as CSVs into results/
+
+These CSVs are later combined into the feature agreement table.

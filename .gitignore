@@ -2,5 +2,19 @@
 venv/
 .venv/
 
-# Data folder
-data/
+# Raw data
+data/raw/*
+!data/raw/.gitkeep
+
+# Cleaned data
+data/cleaned/*
+!data/cleaned/.gitkeep
+
+# Binary datasets
+*.pkl
+*.pickle
+*.pkl.gz
+
+# (Optional) Large raw files
+*.txt
+!README.md

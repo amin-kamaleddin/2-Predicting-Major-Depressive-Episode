@@ -15,3 +15,11 @@ NPV,Tier_3_Personalized,0.996364
 AUC,Tier_3_Personalized,0.997514
 F1,Tier_3_Personalized,0.965517
 F2,Tier_3_Personalized,0.969417
+Accuracy,Tier_3_Personalized,0.992024
+Sensitivity,Tier_3_Personalized,0.972035
+Specificity,Tier_3_Personalized,0.994618
+PPV,Tier_3_Personalized,0.959087
+NPV,Tier_3_Personalized,0.996364
+AUC,Tier_3_Personalized,0.997514
+F1,Tier_3_Personalized,0.965517
+F2,Tier_3_Personalized,0.969417

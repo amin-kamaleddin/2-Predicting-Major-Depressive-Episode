@@ -18,11 +18,11 @@ TIER_2 = TIER_1 + [
 TIER_3 = TIER_2 + [
     "ILLEMFLAG",
     "IRIMPGOUT_ABS",
-    "WHODASDASC",
+    "WHODASDASC_ABS",
     "MJCMOTHYR",
     "MJSMKYR",
     "ILLEMMON",
-    "COCLALCUSE",
+    "COCLALCUSE_ABS",
     "DIFOBTCRK",
     "MHNTENFCV",
     "MHNTINSCV",
@@ -36,14 +36,14 @@ TIERS = {
 
 
 # Export
-import pandas as pd
 from pathlib import Path
+import pandas as pd
 
-OUTPUT_DIR = Path("../tiers")
+BASE_DIR = Path(__file__).resolve().parent.parent
+OUTPUT_DIR = BASE_DIR / "tiers"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
 for tier_name, features in TIERS.items():
-    pd.DataFrame({"feature": features}).to_csv(
-        OUTPUT_DIR / f"{tier_name.lower()}_features.csv",
-        index=False
-    )
+    out_path = OUTPUT_DIR / f"{tier_name.lower()}_features.csv"
+    pd.DataFrame({"feature": features}).to_csv(out_path, index=False)
+    print(f"Saved: {out_path}")

@@ -13,11 +13,11 @@ TIER_2 = TIER_1 + [
     "IRSUICTHNK",
     "KSSLR6MAX_ABS",
     "RCVYMHPRB",
+    "IRIMPGOUT_ABS",
 ]
 
 TIER_3 = TIER_2 + [
     "ILLEMFLAG",
-    "IRIMPGOUT_ABS",
     "WHODASDASC_ABS",
     "MJCMOTHYR",
     "MJSMKYR",

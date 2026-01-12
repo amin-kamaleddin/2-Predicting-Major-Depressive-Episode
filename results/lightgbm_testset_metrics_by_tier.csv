@@ -1,0 +1,9 @@
+Metric,Tier,Value
+Accuracy,Tier_3_Personalized,0.850767
+Sensitivity,Tier_3_Personalized,0.863864
+Specificity,Tier_3_Personalized,0.849076
+PPV,Tier_3_Personalized,0.424914
+NPV,Tier_3_Personalized,0.979723
+AUC,Tier_3_Personalized,0.932055
+F1,Tier_3_Personalized,0.569637
+F2,Tier_3_Personalized,0.715945

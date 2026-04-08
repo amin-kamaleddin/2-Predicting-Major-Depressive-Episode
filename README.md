@@ -238,6 +238,8 @@ project-root/
     └── tier_3_personalized_features.csv
 
 ```
+**pipeline_publication5.py** — publication-ready end-to-end pipeline for final modeling, threshold selection, weighted evaluation, and SHAP analysis used in the manuscript.
+
 ## Instructions & Reproducibility Guide
 
 This repository is organized as a **research-oriented data science project**, with a strong emphasis on **reproducibility, transparency, and auditability**.  

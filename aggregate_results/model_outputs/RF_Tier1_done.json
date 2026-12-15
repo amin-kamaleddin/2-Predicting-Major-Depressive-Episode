@@ -1,0 +1,53 @@
+{
+  "Model": "RF",
+  "Tier": "Tier 1",
+  "primary": {
+    "max_depth": 6,
+    "n_estimators": 60,
+    "min_samples_leaf": 4,
+    "max_features": "sqrt"
+  },
+  "unweighted": {
+    "max_depth": 6,
+    "n_estimators": 60,
+    "min_samples_leaf": 4,
+    "max_features": "sqrt"
+  },
+  "balanced": {
+    "max_depth": 6,
+    "n_estimators": 60,
+    "min_samples_leaf": 4,
+    "max_features": "sqrt"
+  },
+  "balanced_unweighted": {
+    "max_depth": 6,
+    "n_estimators": 60,
+    "min_samples_leaf": 4,
+    "max_features": "sqrt"
+  },
+  "auc_scores": [
+    [
+      0.7325714696614998,
+      0.7101349321257013
+    ],
+    [
+      0.7072231079828428,
+      0.6919570188857904
+    ]
+  ],
+  "recall_scores": [
+    [
+      0.6367234122972255,
+      0.77387068176203
+    ],
+    [
+      0.5521838613210577,
+      0.6825064310317264
+    ]
+  ],
+  "n_train": 36106,
+  "n_test": 9027,
+  "repeats": 5,
+  "inner_folds": 3,
+  "final_folds": 5
+}

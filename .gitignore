@@ -1,21 +1,62 @@
-# Virtual environments
+# Local environments and caches
+.DS_Store
+.venv*/
 venv/
-.venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+*.log
 
-# Raw data
-data/raw/*
-!data/raw/.gitkeep
+# Credentials
+.env
+.env.*
+.aws/
+*.pem
+*.key
+credentials*.json
+*token*.json
+secrets.*
 
-# Cleaned data
-data/cleaned/*
-!data/cleaned/.gitkeep
-
-# Binary datasets
+# Only the original public-use archive and documentation belong in data.
+*.zip
+*.pdf
+/data/*
+!/data/README.md
+!/data/SHA256SUMS
+!/data/nsduh-2023-ds0001-bndl-data-tsv_v2.zip
+!/data/nsduh-2023-ds0001-info-codebook_v2.pdf
+!/data/2023-nsduh-puf-data-users-guide.pdf
+NSDUH_2023_Tab.txt
+*.tsv
 *.pkl
 *.pickle
-*.pkl.gz
+*.parquet
+*.joblib
+*.npy
+*.npz
+!/aggregate_results/model_outputs/*_curves.npz
+*_private.npz
+local_shap.npz
+models/
+results/
+computed_results/
+historical_source/data/
+historical_source/tiers/
 
-# (Optional) Large raw files
-*.txt
-!requirements.txt
-!README.md
+# Local reports, point coordinates and figures
+/audit.txt
+*.csv
+!/aggregate_results/*.csv
+!/aggregate_results/model_outputs/*.csv
+Fig*_plot_data.csv
+figures/
+*.svg
+*.tif
+*.tiff
+*.png
+*.docx

@@ -1,0 +1,53 @@
+{
+  "Model": "XGB",
+  "Tier": "Tier 1",
+  "primary": {
+    "max_depth": 3,
+    "n_estimators": 120,
+    "learning_rate": 0.05,
+    "min_child_weight": 3
+  },
+  "unweighted": {
+    "max_depth": 3,
+    "n_estimators": 120,
+    "learning_rate": 0.05,
+    "min_child_weight": 3
+  },
+  "balanced": {
+    "max_depth": 3,
+    "n_estimators": 120,
+    "learning_rate": 0.05,
+    "min_child_weight": 3
+  },
+  "balanced_unweighted": {
+    "max_depth": 3,
+    "n_estimators": 120,
+    "learning_rate": 0.05,
+    "min_child_weight": 3
+  },
+  "auc_scores": [
+    [
+      0.7330854621873151,
+      0.7101987563929798
+    ],
+    [
+      0.7256257049430064,
+      0.7058381743124521
+    ]
+  ],
+  "recall_scores": [
+    [
+      0.654185471472403,
+      0.785683142703504
+    ],
+    [
+      0.6352706745989944,
+      0.7613382359352973
+    ]
+  ],
+  "n_train": 36106,
+  "n_test": 9027,
+  "repeats": 5,
+  "inner_folds": 3,
+  "final_folds": 5
+}

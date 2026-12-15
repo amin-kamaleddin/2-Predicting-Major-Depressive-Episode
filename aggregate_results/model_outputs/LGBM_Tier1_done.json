@@ -1,0 +1,57 @@
+{
+  "Model": "LGBM",
+  "Tier": "Tier 1",
+  "primary": {
+    "max_depth": 3,
+    "num_leaves": 7,
+    "n_estimators": 120,
+    "learning_rate": 0.04,
+    "min_child_samples": 20
+  },
+  "unweighted": {
+    "max_depth": 3,
+    "num_leaves": 7,
+    "n_estimators": 120,
+    "learning_rate": 0.04,
+    "min_child_samples": 20
+  },
+  "balanced": {
+    "max_depth": 3,
+    "num_leaves": 7,
+    "n_estimators": 120,
+    "learning_rate": 0.04,
+    "min_child_samples": 20
+  },
+  "balanced_unweighted": {
+    "max_depth": 3,
+    "num_leaves": 7,
+    "n_estimators": 120,
+    "learning_rate": 0.04,
+    "min_child_samples": 20
+  },
+  "auc_scores": [
+    [
+      0.7331106487440735,
+      0.7104516248372204
+    ],
+    [
+      0.7267391947210384,
+      0.7057067172546532
+    ]
+  ],
+  "recall_scores": [
+    [
+      0.6573175775489621,
+      0.786165361082448
+    ],
+    [
+      0.6350449574345544,
+      0.7618219076547443
+    ]
+  ],
+  "n_train": 36106,
+  "n_test": 9027,
+  "repeats": 5,
+  "inner_folds": 3,
+  "final_folds": 5
+}
